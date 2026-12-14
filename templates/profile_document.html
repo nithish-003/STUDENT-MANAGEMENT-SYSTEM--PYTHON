@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% block title %}Student Profile - {{
+student.full_name }}{% endblock %} {% block content %}
+<div class="profile-doc">
+  <div class="profile-card">
+    <div class="profile-header">
+      <h2>{{ student.full_name }}</h2>
+      <div class="meta">
+        ID: {{ student.student_id }} | Branch: {{ student.branch or 'N/A' }} |
+        Course: {{ student.course or 'N/A' }}
+      </div>
+    </div>
+    <div class="profile-body">
+      <div class="col">
+        <p><strong>Age:</strong> {{ student.age or 'N/A' }}</p>
+        <p><strong>Gender:</strong> {{ student.gender or 'N/A' }}</p>
+        <p><strong>Phone:</strong> {{ student.phone or 'N/A' }}</p>
+        <p><strong>Email:</strong> {{ student.email or 'N/A' }}</p>
+      </div>
+      <div class="col">
+        <p><strong>Address:</strong></p>
+        <p>{{ student.address or 'N/A' }}</p>
+        <p><strong>Marks:</strong> {{ student.marks or 'N/A' }}</p>
+      </div>
+    </div>
+  </div>
+  <div class="print-actions">
+    <button onclick="window.print()" class="btn btn-primary">
+      Print / Save as PDF
+    </button>
+    <a href="/view" class="btn btn-secondary">Back</a>
+  </div>
+</div>
+{% endblock %}

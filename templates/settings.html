@@ -1,0 +1,54 @@
+{% extends "base.html" %} {% block title %}Settings - Student Management
+System{% endblock %} {% block content %}
+<div class="settings-container">
+  <h2>Settings & Information</h2>
+
+  <div class="info-card">
+    <h3>System Information</h3>
+    <table class="info-table">
+      <tr>
+        <td class="label">Application</td>
+        <td class="value">Student Management System - Web Edition</td>
+      </tr>
+      <tr>
+        <td class="label">Version</td>
+        <td class="value">{{ info.version }}</td>
+      </tr>
+      <tr>
+        <td class="label">Database Type</td>
+        <td class="value">{{ info.database | upper }}</td>
+      </tr>
+      <tr>
+        <td class="label">Database</td>
+        <td class="value">{{ info.database_file }}</td>
+      </tr>
+      <tr>
+        <td class="label">Python Version</td>
+        <td class="value">{{ info.python_version }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="info-card">
+    <h3>Features</h3>
+    <ul class="feature-list">
+      <li>✅ Professional Dashboard with Statistics</li>
+      <li>✅ Add, Edit, Delete Students</li>
+      <li>✅ Advanced Search & Filter</li>
+      <li>✅ CSV Export</li>
+      <li>✅ Responsive Web Interface</li>
+      <li>✅ SQLite/MySQL Support</li>
+    </ul>
+  </div>
+
+  <div class="info-card">
+    <h3>Quick Links</h3>
+    <ul class="link-list">
+      <li><a href="/">📊 Go to Dashboard</a></li>
+      <li><a href="/add">📚 Add New Student</a></li>
+      <li><a href="/view">👥 View All Students</a></li>
+      <li><a href="/export">💾 Export to CSV</a></li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

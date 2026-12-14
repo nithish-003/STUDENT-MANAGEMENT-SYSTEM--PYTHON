@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Student Management System{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">📚</div>
+          <div class="app-name">SMS</div>
+        </div>
+
+        <ul class="nav-menu">
+          <li>
+            <a
+              href="/"
+              class="nav-link {% if request.path == '/' %}active{% endif %}"
+              >📊 Dashboard</a
+            >
+          </li>
+          <li>
+            <a
+              href="/add"
+              class="nav-link {% if request.path == '/add' %}active{% endif %}"
+              >📚 Add Student</a
+            >
+          </li>
+          <li>
+            <a
+              href="/view"
+              class="nav-link {% if request.path == '/view' %}active{% endif %}"
+              >👥 View Students</a
+            >
+          </li>
+          <li>
+            <a
+              href="/search"
+              class="nav-link {% if request.path == '/search' %}active{% endif %}"
+              >🔍 Search</a
+            >
+          </li>
+          <li><a href="/export" class="nav-link">💾 Export CSV</a></li>
+          <li>
+            <a
+              href="/settings"
+              class="nav-link {% if request.path == '/settings' %}active{% endif %}"
+              >⚙️ Settings</a
+            >
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Main Content -->
+      <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+          <h1>Student Management System</h1>
+          <p class="subtitle">Professional Edition - Web Version</p>
+        </div>
+
+        <!-- Page Content -->
+        <div class="content">{% block content %}{% endblock %}</div>
+      </div>
+    </div>
+  </body>
+</html>

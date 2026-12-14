@@ -1,0 +1,66 @@
+{% extends "base.html" %} {% block title %}Search Students - Student Management
+System{% endblock %} {% block content %}
+<div class="search-container">
+  <h2>Search Students</h2>
+
+  <form method="POST" class="search-form">
+    <div class="form-group">
+      <input
+        type="text"
+        name="query"
+        placeholder="Search by ID, Name, Branch, or Course..."
+        value="{{ search_query }}"
+        class="form-control search-input"
+      />
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+  </form>
+
+  {% if search_query %} {% if results %}
+  <p class="results-count">Found {{ results|length }} student(s)</p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Student ID</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Branch</th>
+        <th>Course</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for student in results %}
+      <tr>
+        <td>{{ student.student_id }}</td>
+        <td>{{ student.full_name }}</td>
+        <td>{{ student.age or 'N/A' }}</td>
+        <td>{{ student.gender or 'N/A' }}</td>
+        <td>{{ student.branch or 'N/A' }}</td>
+        <td>{{ student.course or 'N/A' }}</td>
+        <td>{{ student.phone or 'N/A' }}</td>
+        <td>
+          <a href="/update/{{ student.student_id }}" class="btn-small">Edit</a>
+          <form
+            method="POST"
+            action="/delete/{{ student.student_id }}"
+            style="display: inline"
+            onsubmit="return confirm('Delete this student?');"
+          >
+            <button type="submit" class="btn-small btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">🔍</div>
+    <p>No students found matching "{{ search_query }}"</p>
+  </div>
+  {% endif %} {% endif %}
+</div>
+{% endblock %}
